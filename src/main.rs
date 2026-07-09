@@ -18,7 +18,7 @@ fn main() {
             ["pwd"] => {}
             ["write"] => {}
             ["help"] => {}
-            [] => {}                      // empty input: just re-prompt
+            [] => {}
             _ => println!("Invalid command. Try again.\n"),
         }
     

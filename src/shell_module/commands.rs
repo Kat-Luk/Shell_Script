@@ -1,6 +1,7 @@
 use std::fs;
-use std::fs::metadata;
 use crate::shell_module::permission_helper::{is_readable, is_executable, last_modified};
+use std::env::{self, set_current_dir};
+use std::path::Path;
 
 pub fn ls() {
     let mut paths: Vec<String> = fs::read_dir("./")
@@ -73,9 +74,12 @@ pub fn ls_l() {
 }
 
 pub fn cd_up() {
-
+    let path = Path::new("..");
+    set_current_dir(&path);
 }
 
 pub fn cd(folder: String) {
-    
+    let path = Path::new(&folder);
+    set_current_dir(&path);
 }
+
