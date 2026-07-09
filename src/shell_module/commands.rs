@@ -83,3 +83,11 @@ pub fn cd(folder: String) {
     set_current_dir(&path);
 }
 
+pub fn pwd() {
+    let path = env::current_dir().unwrap();
+    println!("{}", path.display());
+}
+
+pub fn write(name: String) {
+    
+}
