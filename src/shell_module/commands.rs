@@ -75,11 +75,6 @@ pub fn ls_l() -> io::Result<()> {
     Ok(())
 }
 
-pub fn cd_up() {
-    let path = Path::new("..");
-    set_current_dir(&path);
-}
-
 pub fn cd(folder: String) {
     let path = Path::new(&folder);
     set_current_dir(&path);
