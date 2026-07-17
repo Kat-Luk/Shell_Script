@@ -16,7 +16,11 @@ fn main() {
                     eprintln!("ls -l: {}", e);
                 }
             }
-            ["cd", folder] => cd(folder.to_string()),
+            ["cd", folder] => {
+                if let Err(e) = cd(folder.to_string()) {
+                    eprintln!("cd: {}", e);
+                }
+            }
             ["pwd"] => pwd(),
             ["write", name] => {
                 if let Err(e) = write(name.to_string()) {

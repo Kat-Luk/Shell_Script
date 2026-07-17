@@ -45,7 +45,7 @@ pub fn ls_l() -> io::Result<()> {
             print!("x");
 
             print!(" {} ", file_size);
-            last_modified(&metadata);
+            last_modified(&metadata)?;
             print!(" {}", path);
             println!();
         } else if file_type.is_file() {
@@ -66,7 +66,7 @@ pub fn ls_l() -> io::Result<()> {
                 print!("-");
             }
              print!(" {} ", file_size);
-            last_modified(&metadata);
+            last_modified(&metadata)?;
             print!(" {}", path);
             println!();
         }
@@ -75,9 +75,10 @@ pub fn ls_l() -> io::Result<()> {
     Ok(())
 }
 
-pub fn cd(folder: String) {
+pub fn cd(folder: String) -> io::Result<()> {
     let path = Path::new(&folder);
-    set_current_dir(&path);
+    set_current_dir(&path)?;
+    Ok(())
 }
 
 pub fn pwd() {
@@ -91,7 +92,7 @@ pub fn write(name: String) -> io::Result<()>{
     .create(true)
     .open(&name)?;
     println!("q - quit witing to file\n");
-    cat(name);
+    cat(name)?;
     loop {
         let mut user_input = String::new();
         io::stdin().read_line(&mut user_input)?;
