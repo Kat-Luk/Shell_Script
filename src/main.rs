@@ -10,7 +10,11 @@ fn main() {
         let parts: Vec<&str> = user_input.split_whitespace().collect();
 
         match parts.as_slice() {
-            ["ls"] => ls(),
+            ["ls"] => {
+                if let Err(e) = ls() {
+                    eprintln!("ls: {}", e);
+                }
+            }
             ["ls", "-l"] => {
                 if let Err(e) = ls_l() {
                     eprintln!("ls -l: {}", e);

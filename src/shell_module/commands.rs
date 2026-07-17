@@ -4,23 +4,24 @@ use crate::shell_module::permission_helper::{is_readable, is_executable, last_mo
 use std::env::{self, set_current_dir};
 use std::path::Path;
 
-pub fn ls() {
-    let mut paths: Vec<String> = fs::read_dir("./")
-    .unwrap()
-    .map(|x| x.unwrap().file_name().to_string_lossy().to_owned().to_string())
+pub fn ls() -> io::Result<()> {
+    let mut paths: Vec<String> = fs::read_dir("./")?
+    .filter_map(|x| x.ok())
+    .map(|x| x.file_name().to_string_lossy().to_string())
     .filter(|x| !x.starts_with('.'))
     .collect();
     paths.sort();
     for path in paths{
         println!("{}", path);
     }
+    Ok(())
 
 }
 
 pub fn ls_l() -> io::Result<()> {
-    let mut paths: Vec<String> = fs::read_dir("./")
-    .unwrap()
-    .map(|x| x.unwrap().file_name().to_string_lossy().to_owned().to_string())
+    let mut paths: Vec<String> = fs::read_dir("./")?
+    .filter_map(|x| x.ok())
+    .map(|x| x.file_name().to_string_lossy().to_string())
     .filter(|x| !x.starts_with('.'))
     .collect();
     paths.sort();
@@ -167,7 +168,7 @@ pub fn help() {
             description:String::from("Append to an existing file or create and write to a new one")
         },
         Command {
-            command: String::from("cat"),
+            command: String::from("cat <name>"),
             description:String::from("Display contents of a file")
         },
         Command {

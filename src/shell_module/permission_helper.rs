@@ -4,13 +4,13 @@ use chrono::{DateTime, Local};
 pub fn is_readable(file_path: &String, is_dir: bool) -> bool{
     if is_dir {
         match fs::read_dir(file_path) {
-            Ok(file) => true,
-            Err(e) => false,
+            Ok(_file) => true,
+            Err(_e) => false,
         }
     } else {
         match File::open(file_path) {
-            Ok(file) => true,
-            Err(e) => false,
+            Ok(_file) => true,
+            Err(_e) => false,
         }
     }
 }
