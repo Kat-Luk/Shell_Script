@@ -18,7 +18,7 @@ pub fn is_readable(file_path: &String, is_dir: bool) -> bool{
 pub fn is_executable(file_path: &String) -> bool {
     matches!(
         file_path.rsplit('.').next().map(|s| s.to_ascii_lowercase()).as_deref(),
-        Some("exe") | Some("bat") | Some("cmd") | Some("com") | Some("inf") | Some("ipa") | Some("osx") | Some("pif") | Some("run") | Some("wsh")
+        Some("exe") | Some("bat") | Some("cmd") | Some("com")
     )
 }
 
